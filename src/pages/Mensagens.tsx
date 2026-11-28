@@ -50,6 +50,7 @@ import {
   Sparkles,
   ShieldAlert,
 } from 'lucide-react'
+import ChatAtendimentoPro from '@/components/chat/ChatAtendimentoPro'
 
 export default function MensagensPage() {
   const { user, role } = useAuth()
@@ -553,6 +554,7 @@ export default function MensagensPage() {
             !selectedConversa ? 'hidden lg:flex items-center justify-center' : 'flex'
           }`}
         >
+          {role === 'pro' && !selectedConversa && <ChatAtendimentoPro />}
           {selectedConversa ? (
             <>
               {/* Header do Chat Ativo */}
