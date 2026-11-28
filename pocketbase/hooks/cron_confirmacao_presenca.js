@@ -10,27 +10,29 @@
 //    Idempotente: tag 'alerta-gestao-confirmacao-<convId>-<hojeStr>'.
 
 cronAdd('confirmacao_presenca_turno', '*/10 * * * *', () => {
-  // Obter VAPID via lib_vapid.js (carregada globalmente pelo runtime ou fallback embutido)
-  const VAPID = (typeof globalThis !== 'undefined' && globalThis.VAPID) ||
-    (typeof VAPID !== 'undefined' && VAPID) || {
-      getVapidCredentials: () => {
-        let pubKey = ''
-        let privKey = ''
-        let subject = 'mailto:contato@housekeeping.com.br'
-        try {
-          if (typeof $app !== 'undefined' && $app) {
-            const sList = $app.findRecordsByFilter('settings', 'id != ""', '-created', 1, 0)
-            if (sList && sList.length > 0) {
-              pubKey = sList[0].getString('vapid_public_key') || ''
-              privKey = sList[0].getString('vapid_private_key') || ''
-              subject = sList[0].getString('vapid_subject') || subject
-            }
+  // Obter VAPID via lib_vapid.js (carregada globalmente pelo runtime ou fallback embutido).
+  // ATENÇÃO: NÃO referenciar a variável VAPID dentro da própria inicialização dela —
+  // `typeof VAPID` antes da conclusão da declaração `const VAPID` lança
+  // "Cannot access a variable before initialization" (TDZ) e derruba o cron inteiro.
+  const VAPID = (typeof globalThis !== 'undefined' && globalThis.VAPID) || {
+    getVapidCredentials: () => {
+      let pubKey = ''
+      let privKey = ''
+      let subject = 'mailto:contato@housekeeping.com.br'
+      try {
+        if (typeof $app !== 'undefined' && $app) {
+          const sList = $app.findRecordsByFilter('settings', 'id != ""', '-created', 1, 0)
+          if (sList && sList.length > 0) {
+            pubKey = sList[0].getString('vapid_public_key') || ''
+            privKey = sList[0].getString('vapid_private_key') || ''
+            subject = sList[0].getString('vapid_subject') || subject
           }
-        } catch (_) {}
-        return { publicKey: pubKey, privateKey: privKey, subject: subject }
-      },
-      sendPushNotification: () => ({ success: false, error: 'VAPID indisponível' }),
-    }
+        }
+      } catch (_) {}
+      return { publicKey: pubKey, privateKey: privKey, subject: subject }
+    },
+    sendPushNotification: () => ({ success: false, error: 'VAPID indisponível' }),
+  }
 
   const agoraUtcMs = new Date().getTime()
   // Fuso America/Sao_Paulo (UTC-3 fixo)
