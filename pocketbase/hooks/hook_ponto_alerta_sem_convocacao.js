@@ -63,29 +63,61 @@ onRecordAfterCreateSuccess((e) => {
 
     const conversasCol = $app.findCollectionByNameOrId('mensagens_conversas')
     const msgsCol = $app.findCollectionByNameOrId('mensagens_mensagens')
+    const agora = new Date().toISOString()
 
-    for (let i = 0; i < destinatarios.length; i++) {
-      const dest = destinatarios[i]
-      try {
+    // 1 fio de alerta por profissional: reaproveita a conversa de alerta existente
+    // em vez de criar uma nova por gestor a cada evento
+    let conversaAlerta = null
+    try {
+      const existentes = $app.findRecordsByFilter(
+        'mensagens_conversas',
+        `tipo = "direta" && pro = "${proId}" && titulo_contexto ~ "ALERTA DE PRESENÇA"`,
+        '-ultima_mensagem_data',
+        1,
+        0,
+      )
+      if (existentes && existentes.length > 0) {
+        conversaAlerta = existentes[0]
+      }
+    } catch (errBusca) {
+      console.log('Erro ao buscar conversa de alerta existente:', errBusca)
+    }
+
+    try {
+      if (conversaAlerta) {
+        // Reaproveita: só atualiza o resumo da conversa
+        conversaAlerta.set('ultima_mensagem_texto', textoAlerta)
+        conversaAlerta.set('ultima_mensagem_data', agora)
+        $app.save(conversaAlerta)
+      } else {
+        // Não existe: cria UMA conversa única com todos os gestores destinatários
+        const participantes = [proId]
+        for (let d = 0; d < destinatarios.length; d++) {
+          const idDest = destinatarios[d].id
+          if (participantes.indexOf(idDest) === -1) {
+            participantes.push(idDest)
+          }
+        }
         const conv = new Record(conversasCol)
         conv.set('tipo', 'direta')
         conv.set('pro', proId)
-        conv.set('participantes', [proId, dest.id])
+        conv.set('participantes', participantes)
         conv.set('titulo_contexto', `ALERTA DE PRESENÇA: ${postoNome}`)
         conv.set('ultima_mensagem_texto', textoAlerta)
-        conv.set('ultima_mensagem_data', new Date().toISOString())
+        conv.set('ultima_mensagem_data', agora)
         $app.save(conv)
-
-        const msg = new Record(msgsCol)
-        msg.set('conversa', conv.id)
-        msg.set('remetente', dest.id)
-        msg.set('destinatario_tipo', 'empresa')
-        msg.set('texto', textoAlerta)
-        msg.set('lida', false)
-        $app.save(msg)
-      } catch (errEnvio) {
-        console.log('Erro ao enviar mensagem de alerta de presença sem convocação:', errEnvio)
+        conversaAlerta = conv
       }
+
+      const msg = new Record(msgsCol)
+      msg.set('conversa', conversaAlerta.id)
+      msg.set('remetente', destinatarios[0].id)
+      msg.set('destinatario_tipo', 'empresa')
+      msg.set('texto', textoAlerta)
+      msg.set('lida', false)
+      $app.save(msg)
+    } catch (errEnvio) {
+      console.log('Erro ao registrar alerta de presença sem convocação:', errEnvio)
     }
   } catch (errGeral) {
     console.log('Erro no hook_ponto_alerta_sem_convocacao:', errGeral)

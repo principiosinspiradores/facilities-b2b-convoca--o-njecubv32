@@ -11,6 +11,11 @@ import {
   marcarConversaComoLida,
   obterOuCriarConversaContextual,
   obterOuCriarConversaDireta,
+  agruparConversasPorPro,
+  categorizarFio,
+  ROTULO_CATEGORIA_FIO,
+  CategoriaFio,
+  GrupoPorPro,
 } from '@/services/mensagens'
 import pb from '@/lib/pocketbase/client'
 import { formatDateTimeBR, formatDateBR, formatTimeSP } from '@/lib/formatters'
@@ -365,7 +370,7 @@ export default function MensagensPage() {
     }
   }
 
-  // Filtro de conversas
+  // Filtro de conversas (para o pro: lista plana como sempre; para empresa/admin: alimenta o agrupamento)
   const conversasFiltradas = conversas.filter((c) => {
     if (!busca) return true
     const termo = busca.toLowerCase()
@@ -387,6 +392,31 @@ export default function MensagensPage() {
       return ultData > lidaEmp
     }
   }
+
+  // Agrupamento por profissional (apenas empresa/admin). Role pro: lista plana intocada.
+  const gruposPorPro = React.useMemo(
+    () => (role !== 'pro' ? agruparConversasPorPro(conversasFiltradas, temNaoLida) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [role, conversasFiltradas],
+  )
+  const gruposComBusca = gruposPorPro
+    .map((g) => ({
+      ...g,
+      conversas: busca
+        ? g.conversas.filter((c) => {
+            const termo = busca.toLowerCase()
+            const contexto = c.titulo_contexto?.toLowerCase() || ''
+            const ultMsg = c.ultima_mensagem_texto?.toLowerCase() || ''
+            return contexto.includes(termo) || ultMsg.includes(termo)
+          })
+        : g.conversas,
+    }))
+    .filter((g) => g.conversas.length > 0)
+  const grupoAberto =
+    selectedConversa && role !== 'pro'
+      ? gruposComBusca.find((g) => g.conversas.some((c) => c.id === selectedConversa.id))
+      : undefined
+  const proIdSelecionado = grupoAberto?.proId
 
   return (
     <div className="space-y-4">
@@ -497,6 +527,149 @@ export default function MensagensPage() {
                     : 'Inicie uma conversa direta ou aguarde mensagens contextuais dos turnos.'}
                 </p>
               </div>
+            ) : role !== 'pro' ? (
+              /* EMPRESA / ADMIN: lista agrupada por profissional */
+              gruposComBusca.map((grupo) => {
+                const isGrupoAberto = grupo.proId === proIdSelecionado
+                const naoLidasExibidas = busca
+                  ? grupo.conversas.filter(temNaoLida).length
+                  : grupo.totalNaoLidas
+
+                return (
+                  <div key={grupo.proId}>
+                    <button
+                      onClick={() => {
+                        const primeira = grupo.conversas[0]
+                        if (primeira) {
+                          setSelectedConversa(primeira)
+                          setSearchParams({ conversa: primeira.id })
+                        }
+                      }}
+                      className={`w-full text-left p-3.5 transition-colors flex items-start gap-3 relative ${
+                        isGrupoAberto
+                          ? 'bg-primary/5 border-r-4 border-primary'
+                          : 'hover:bg-slate-100/70 bg-white'
+                      }`}
+                    >
+                      <div
+                        style={{ backgroundColor: corPrimaria }}
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-xs mt-0.5"
+                      >
+                        {grupo.nome.slice(0, 2).toUpperCase()}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-1 mb-1">
+                          <span className="text-xs font-bold text-slate-900 truncate">
+                            {grupo.nome}
+                          </span>
+                          {grupo.ultimaAtividade && (
+                            <span className="text-[10px] text-slate-400 shrink-0 tabular-nums">
+                              {formatTimeSP(grupo.ultimaAtividade)}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-[11px] text-slate-500 truncate">
+                            {grupo.conversas.length} {grupo.conversas.length === 1 ? 'fio' : 'fios'}{' '}
+                            de conversa
+                          </p>
+                          {naoLidasExibidas > 0 && (
+                            <Badge
+                              variant="outline"
+                              className="text-[9px] px-1.5 py-0 font-bold bg-primary/5 text-primary border-primary/20 shrink-0"
+                            >
+                              {naoLidasExibidas} nova{naoLidasExibidas > 1 ? 's' : ''}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+                      {naoLidasExibidas > 0 && (
+                        <span
+                          style={{ backgroundColor: corPrimaria }}
+                          className="ml-1 shrink-0 self-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold text-white flex items-center justify-center"
+                        >
+                          {naoLidasExibidas}
+                        </span>
+                      )}
+                    </button>
+
+                    {isGrupoAberto && (
+                      <div className="bg-slate-100/70 border-l-4 border-primary/30">
+                        {['alertas', 'evento', 'direta'].map((cat) => {
+                          const categoria = cat as CategoriaFio
+                          const fios = grupo.conversas.filter(
+                            (c) => categorizarFio(c) === categoria,
+                          )
+                          if (fios.length === 0) return null
+
+                          return (
+                            <div key={categoria} className="py-1">
+                              <div className="px-3.5 pt-1.5 pb-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                                {ROTULO_CATEGORIA_FIO[categoria]}
+                              </div>
+                              {fios.map((fio) => {
+                                const isFioAberto = selectedConversa?.id === fio.id
+                                const fioNaoLida = temNaoLida(fio)
+                                return (
+                                  <button
+                                    key={fio.id}
+                                    onClick={() => {
+                                      setSelectedConversa(fio)
+                                      setSearchParams({ conversa: fio.id })
+                                    }}
+                                    className={`w-full text-left px-3.5 py-2 transition-colors flex items-start gap-2.5 ${
+                                      isFioAberto
+                                        ? 'bg-primary/10'
+                                        : fioNaoLida
+                                          ? 'bg-white hover:bg-slate-50'
+                                          : 'hover:bg-slate-100/70'
+                                    }`}
+                                  >
+                                    <div className="flex-1 min-w-0">
+                                      <div className="flex items-center justify-between gap-1 mb-0.5">
+                                        <span
+                                          className={`text-[11px] truncate ${
+                                            fioNaoLida
+                                              ? 'font-bold text-slate-900'
+                                              : 'font-semibold text-slate-800'
+                                          }`}
+                                          title={fio.titulo_contexto}
+                                        >
+                                          {fio.titulo_contexto || 'Atendimento'}
+                                        </span>
+                                        {fio.ultima_mensagem_data && (
+                                          <span className="text-[9px] text-slate-400 shrink-0 tabular-nums">
+                                            {formatTimeSP(fio.ultima_mensagem_data)}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <p
+                                        className={`text-[11px] truncate ${
+                                          fioNaoLida
+                                            ? 'font-semibold text-slate-800'
+                                            : 'text-slate-500'
+                                        }`}
+                                      >
+                                        {fio.ultima_mensagem_texto || 'Sem mensagens recentes'}
+                                      </p>
+                                    </div>
+                                    {fioNaoLida && (
+                                      <span
+                                        className="w-2 h-2 rounded-full shrink-0 self-center"
+                                        style={{ backgroundColor: corPrimaria }}
+                                      ></span>
+                                    )}
+                                  </button>
+                                )
+                              })}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })
             ) : (
               conversasFiltradas.map((conv) => {
                 const isSelected = selectedConversa?.id === conv.id

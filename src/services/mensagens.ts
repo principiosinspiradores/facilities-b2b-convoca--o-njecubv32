@@ -244,6 +244,69 @@ export async function marcarConversaComoLida(
 }
 
 /**
+ * Agrupa as conversas por profissional (empresa/admin): um cartão por pro com
+ * a soma das não lidas de todos os fios dele e a última atividade entre eles.
+ */
+export interface GrupoPorPro {
+  proId: string
+  nome: string
+  conversas: MensagemConversaRecord[]
+  totalNaoLidas: number
+  ultimaAtividade: string | null
+}
+
+export function agruparConversasPorPro(
+  conversas: MensagemConversaRecord[],
+  ehNaoLida: (c: MensagemConversaRecord) => boolean,
+): GrupoPorPro[] {
+  const mapa = new Map<string, GrupoPorPro>()
+
+  for (const c of conversas) {
+    const proId = c.pro || c.expand?.pro?.id || ''
+    if (!proId) continue
+    const nome = c.expand?.pro?.name || 'Profissional'
+
+    let grupo = mapa.get(proId)
+    if (!grupo) {
+      grupo = { proId, nome, conversas: [], totalNaoLidas: 0, ultimaAtividade: null }
+      mapa.set(proId, grupo)
+    }
+    grupo.conversas.push(c)
+    if (ehNaoLida(c)) grupo.totalNaoLidas += 1
+    const data = c.ultima_mensagem_data || c.updated || c.created
+    if (data && (!grupo.ultimaAtividade || new Date(data) > new Date(grupo.ultimaAtividade))) {
+      grupo.ultimaAtividade = data
+    }
+  }
+
+  return Array.from(mapa.values()).sort((a, b) => {
+    if (a.ultimaAtividade && b.ultimaAtividade) {
+      return new Date(b.ultimaAtividade).getTime() - new Date(a.ultimaAtividade).getTime()
+    }
+    if (a.ultimaAtividade) return -1
+    if (b.ultimaAtividade) return 1
+    return 0
+  })
+}
+
+/**
+ * Classifica um fio dentro do agrupamento por profissional.
+ */
+export type CategoriaFio = 'alertas' | 'evento' | 'direta'
+
+export function categorizarFio(c: MensagemConversaRecord): CategoriaFio {
+  if ((c.titulo_contexto || '').includes('ALERTA DE PRESENÇA')) return 'alertas'
+  if (c.tipo === 'contextual') return 'evento'
+  return 'direta'
+}
+
+export const ROTULO_CATEGORIA_FIO: Record<CategoriaFio, string> = {
+  alertas: 'Alertas do sistema',
+  evento: 'Por evento',
+  direta: 'Conversa direta',
+}
+
+/**
  * Conta mensagens não lidas no sistema para o perfil do usuário
  */
 export async function contarNaoLidas(userId: string, userRole: string): Promise<number> {
