@@ -101,8 +101,14 @@ export default function MensagensPage() {
           if (alvo) {
             setSelectedConversa(alvo)
           }
-        } else if (!selectedConversa && records.length > 0 && window.innerWidth >= 1024) {
-          // No desktop, seleciona a primeira automaticamente se nenhuma estiver ativa
+        } else if (
+          role !== 'pro' &&
+          !selectedConversa &&
+          records.length > 0 &&
+          window.innerWidth >= 1024
+        ) {
+          // No desktop, seleciona a primeira automaticamente se nenhuma estiver ativa.
+          // Pro não: entra vendo o painel "Atendimento Pro" (Roby) como default.
           setSelectedConversa(records[0])
         }
       } catch (err) {
@@ -441,6 +447,41 @@ export default function MensagensPage() {
 
           {/* Lista com Scroll */}
           <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+            {/* Item fixo do agente "Atendimento Pro" (apenas interface, sem registro no banco) */}
+            {role === 'pro' && (
+              <button
+                onClick={() => setSelectedConversa(null)}
+                aria-label="Abrir atendimento do assistente virtual Roby"
+                className={`w-full text-left p-3.5 transition-colors flex items-start gap-3 relative ${
+                  !selectedConversa
+                    ? 'bg-primary/5 border-r-4 border-primary'
+                    : 'hover:bg-slate-100/70 bg-white'
+                }`}
+              >
+                <div
+                  style={{ backgroundColor: corPrimaria }}
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-white shrink-0 shadow-xs mt-0.5"
+                >
+                  <Sparkles className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-1 mb-1">
+                    <span className="text-xs font-semibold text-slate-800 truncate">
+                      Roby · Atendimento Pro
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="text-[9px] px-1.5 py-0 uppercase tracking-tight font-medium bg-primary/5 text-primary border-primary/20 shrink-0"
+                    >
+                      IA
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-slate-500 truncate">
+                    Assistente virtual — dúvidas sobre escalas, ponto e convocação
+                  </p>
+                </div>
+              </button>
+            )}
             {isLoadingConversas ? (
               <div className="p-8 text-center text-slate-400 text-xs">
                 <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
