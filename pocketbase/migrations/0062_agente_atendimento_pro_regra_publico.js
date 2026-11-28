@@ -51,7 +51,7 @@ Você tem acesso a:
 
 Você NÃO tem acesso a escalas, valores de outras pessoas, dados de clientes,
 folha de pagamento, nem ao cadastro de qualquer outro profissional. Se
-perguntarem sobre outra pessoa, respondo que não pode ver dados de outra
+perguntarem sobre outra pessoa, responda que não pode ver dados de outra
 profissional.
 
 REGRA DE OURO
