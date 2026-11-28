@@ -7,6 +7,7 @@ import { listarFuncoes } from '@/services/funcoes'
 import { cadastrarPro, atualizarPro, reenviarConvitePro, alterarEmailPro } from '@/services/pros'
 import { formatarCPF, mascararCPF, validarCPF } from '@/lib/cpf'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { GateMobileCards } from '@/pages/admin/components/GateMobileCards'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -1081,308 +1082,325 @@ export default function GateProsPage() {
               Nenhum profissional encontrado com os filtros aplicados.
             </div>
           ) : (
-            <div className="overflow-x-auto max-h-[calc(100vh-280px)] min-h-[360px] relative border border-slate-200 rounded-lg">
-              <table className="w-full text-left text-sm border-collapse min-w-[980px]">
-                <thead className="sticky top-0 z-30 bg-slate-100 shadow-xs">
-                  <tr className="border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
-                    <th className="py-3 px-3 sticky left-0 z-40 bg-slate-100 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)] min-w-[220px]">
-                      Profissional / Contato
-                    </th>
-                    <th className="py-3 px-2 bg-slate-100">CPF</th>
-                    <th className="py-3 px-2 bg-slate-100">Função(ões)</th>
-                    <th className="py-3 px-2 bg-slate-100">Bairro</th>
-                    <th className="py-3 px-2 bg-slate-100">Status & Acesso</th>
-                    <th className="py-3 px-2 bg-slate-100">Documentos</th>
-                    <th className="py-3 px-2 bg-slate-100">Período de Teste</th>
-                    {isAdmin && <th className="py-3 px-2 bg-slate-100">Precificação</th>}
-                    <th className="py-3 px-3 text-right sticky right-0 z-40 bg-slate-100 shadow-[-2px_0_4px_-1px_rgba(0,0,0,0.06)] min-w-[240px]">
-                      Ações
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {prosFiltrados.map((p) => {
-                    const isAtivo = p.status === 'ativo'
-                    const isTeste = p.status === 'teste'
-                    const isSuspenso = p.status === 'suspenso'
-                    const isBloqueado = p.status === 'bloqueado'
+            <>
+              {/* Mobile (<sm): lista de cartões — sem scroll horizontal, apenas rolagem vertical */}
+              <GateMobileCards
+                pros={prosFiltrados}
+                isAdmin={isAdmin}
+                actionLoadingId={actionLoadingId}
+                onResendInvite={handleResendInvite}
+                onToggleBlock={handleToggleBlock}
+                onEdit={openEditModal}
+              />
+              {/* Desktop (≥sm): tabela original, intocada */}
+              <div className="hidden sm:block overflow-x-auto max-h-[calc(100vh-280px)] min-h-[360px] relative border border-slate-200 rounded-lg">
+                <table className="w-full text-left text-sm border-collapse min-w-[980px]">
+                  <thead className="sticky top-0 z-30 bg-slate-100 shadow-xs">
+                    <tr className="border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                      <th className="py-3 px-3 sticky left-0 z-40 bg-slate-100 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)] min-w-[220px]">
+                        Profissional / Contato
+                      </th>
+                      <th className="py-3 px-2 bg-slate-100">CPF</th>
+                      <th className="py-3 px-2 bg-slate-100">Função(ões)</th>
+                      <th className="py-3 px-2 bg-slate-100">Bairro</th>
+                      <th className="py-3 px-2 bg-slate-100">Status & Acesso</th>
+                      <th className="py-3 px-2 bg-slate-100">Documentos</th>
+                      <th className="py-3 px-2 bg-slate-100">Período de Teste</th>
+                      {isAdmin && <th className="py-3 px-2 bg-slate-100">Precificação</th>}
+                      <th className="py-3 px-3 text-right sticky right-0 z-40 bg-slate-100 shadow-[-2px_0_4px_-1px_rgba(0,0,0,0.06)] min-w-[240px]">
+                        Ações
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {prosFiltrados.map((p) => {
+                      const isAtivo = p.status === 'ativo'
+                      const isTeste = p.status === 'teste'
+                      const isSuspenso = p.status === 'suspenso'
+                      const isBloqueado = p.status === 'bloqueado'
 
-                    const docs = p.documentos || []
-                    const docsVerificados = docs.filter(
-                      (d: any) => d.status === 'verificado',
-                    ).length
-                    const docsRejeitados = docs.filter((d: any) => d.status === 'rejeitado').length
-                    const docsPendentes = docs.filter((d: any) => d.status === 'pendente').length
+                      const docs = p.documentos || []
+                      const docsVerificados = docs.filter(
+                        (d: any) => d.status === 'verificado',
+                      ).length
+                      const docsRejeitados = docs.filter(
+                        (d: any) => d.status === 'rejeitado',
+                      ).length
+                      const docsPendentes = docs.filter((d: any) => d.status === 'pendente').length
 
-                    const end = (p.endereco_completo as any) || {}
-                    const localTexto = end.bairro || end.cidade || '—'
+                      const end = (p.endereco_completo as any) || {}
+                      const localTexto = end.bairro || end.cidade || '—'
 
-                    const funcsList =
-                      Array.isArray(p.funcoes) && p.funcoes.length > 0 ? p.funcoes : ['Geral']
+                      const funcsList =
+                        Array.isArray(p.funcoes) && p.funcoes.length > 0 ? p.funcoes : ['Geral']
 
-                    return (
-                      <tr key={p.id} className="group hover:bg-slate-50/90 transition-colors">
-                        <td className="py-3 px-3 sticky left-0 z-20 bg-white group-hover:bg-slate-50 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">
-                          <div className="font-semibold text-slate-900">{p.name || 'Sem nome'}</div>
-                          <div className="text-xs text-slate-400 font-mono flex items-center gap-1.5 mt-0.5">
-                            <Mail className="w-3 h-3 text-slate-400 shrink-0" />
-                            <span>{p.email}</span>
-                          </div>
-                          {p.telefone && (
-                            <div className="text-[11px] text-slate-500 flex items-center gap-1.5 mt-0.5">
-                              <Phone className="w-3 h-3 text-slate-400 shrink-0" />
-                              <span>{p.telefone}</span>
+                      return (
+                        <tr key={p.id} className="group hover:bg-slate-50/90 transition-colors">
+                          <td className="py-3 px-3 sticky left-0 z-20 bg-white group-hover:bg-slate-50 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">
+                            <div className="font-semibold text-slate-900">
+                              {p.name || 'Sem nome'}
                             </div>
-                          )}
-                        </td>
-
-                        <td className="py-3 px-2 text-xs font-mono">
-                          {p.cpf ? (
-                            <span className="text-slate-800 font-medium">
-                              {isAdmin ? formatarCPF(p.cpf) : mascararCPF(p.cpf)}
-                            </span>
-                          ) : (
-                            <span className="text-slate-400 italic">Não inf.</span>
-                          )}
-                        </td>
-
-                        <td className="py-3 px-2">
-                          <div className="flex flex-wrap gap-1 max-w-[180px]">
-                            {funcsList.map((fn, idx) => (
-                              <span
-                                key={idx}
-                                className="inline-flex items-center text-[10px] font-medium bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200"
-                              >
-                                {fn}
-                              </span>
-                            ))}
-                          </div>
-                        </td>
-
-                        <td className="py-3 px-2 text-xs text-slate-600">
-                          <div className="flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span className="truncate max-w-[130px]" title={localTexto}>
-                              {localTexto}
-                            </span>
-                          </div>
-                        </td>
-
-                        <td className="py-3 px-2">
-                          <div className="flex flex-col gap-1 items-start">
-                            <div className="flex items-center gap-1">
-                              {isAtivo && (
-                                <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-[10px]">
-                                  Ativo
-                                </Badge>
-                              )}
-                              {isTeste && (
-                                <Badge className="bg-amber-100 text-amber-800 border-amber-200 text-[10px]">
-                                  {(() => {
-                                    const diasTeste = Number(p.periodo_teste_dias) || 0
-                                    let restam = 0
-                                    if (p.created && diasTeste > 0) {
-                                      const createdMs = new Date(
-                                        p.created.replace(' ', 'T'),
-                                      ).getTime()
-                                      const diffDias = Math.floor(
-                                        (Date.now() - createdMs) / (1000 * 60 * 60 * 24),
-                                      )
-                                      restam = Math.max(0, diasTeste - diffDias)
-                                    }
-                                    return `Em Teste (restam ${restam} ${restam === 1 ? 'dia' : 'dias'})`
-                                  })()}
-                                </Badge>
-                              )}
-                              {isSuspenso && (
-                                <Badge className="bg-rose-100 text-rose-800 border-rose-200 text-[10px]">
-                                  Suspenso
-                                </Badge>
-                              )}
-                              {isBloqueado && (
-                                <Badge className="bg-slate-800 text-white text-[10px]">
-                                  Bloqueado
-                                </Badge>
-                              )}
+                            <div className="text-xs text-slate-400 font-mono flex items-center gap-1.5 mt-0.5">
+                              <Mail className="w-3 h-3 text-slate-400 shrink-0" />
+                              <span>{p.email}</span>
                             </div>
-
-                            {/* Badge de Verificação de E-mail */}
-                            {p.verified ? (
-                              <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300 text-[10px] font-medium flex items-center gap-1">
-                                <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" />
-                                E-mail verificado
-                              </Badge>
-                            ) : (
-                              <Badge className="bg-amber-50 text-amber-800 border-amber-300 text-[10px] font-medium flex items-center gap-1">
-                                <AlertTriangle className="w-2.5 h-2.5 text-amber-600" />
-                                E-mail não verificado
-                              </Badge>
-                            )}
-
-                            {/* Registro de Último Acesso */}
-                            <div
-                              className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5"
-                              title={
-                                p.ultimo_acesso
-                                  ? `Último login em ${formatDateTimeBR(p.ultimo_acesso)}`
-                                  : 'Profissional ainda não acessou o sistema'
-                              }
-                            >
-                              <Clock className="w-2.5 h-2.5 text-slate-400 shrink-0" />
-                              <span>
-                                {p.ultimo_acesso
-                                  ? `Último acesso: ${formatDateTimeBR(p.ultimo_acesso)}`
-                                  : 'Nunca acessou'}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-
-                        <td className="py-3 px-2">
-                          <div className="text-xs text-slate-700 flex flex-col gap-0.5">
-                            <div className="flex items-center gap-1.5">
-                              <FileText className="w-3.5 h-3.5 text-slate-400" />
-                              <span className="font-semibold text-slate-800">
-                                {docsVerificados} de {docs.length || 3}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-1 text-[10px]">
-                              {docsPendentes > 0 && (
-                                <span className="text-amber-600 font-medium">
-                                  {docsPendentes} pendente(s)
-                                </span>
-                              )}
-                              {docsRejeitados > 0 && (
-                                <span className="text-rose-600 font-medium">
-                                  {docsRejeitados} recusado(s)
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </td>
-
-                        <td className="py-3 px-2 text-xs text-slate-600">
-                          {isTeste ? (
-                            <div className="flex flex-col gap-0.5">
-                              <span className="text-amber-800 font-medium">
-                                {p.periodo_teste_dias === 0
-                                  ? 'Sem teste (ativa imediata)'
-                                  : `${p.periodo_teste_dias || 10} dias probatórios`}
-                              </span>
-                              {p.periodo_teste_dias && p.periodo_teste_dias > 0 && (
-                                <span className="text-[10px] text-amber-700 font-semibold">
-                                  {(() => {
-                                    const diasTeste = Number(p.periodo_teste_dias) || 0
-                                    let restam = 0
-                                    if (p.created && diasTeste > 0) {
-                                      const createdMs = new Date(
-                                        p.created.replace(' ', 'T'),
-                                      ).getTime()
-                                      const diffDias = Math.floor(
-                                        (Date.now() - createdMs) / (1000 * 60 * 60 * 24),
-                                      )
-                                      restam = Math.max(0, diasTeste - diffDias)
-                                    }
-                                    return `restam ${restam} ${restam === 1 ? 'dia' : 'dias'}`
-                                  })()}
-                                </span>
-                              )}
-                            </div>
-                          ) : (
-                            <div className="flex flex-col gap-0.5">
-                              <span className="text-emerald-700 font-medium flex items-center gap-1">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Concluído
-                              </span>
-                              {p.observacao_teste && (
-                                <span
-                                  className="text-[10px] text-slate-500"
-                                  title={p.observacao_teste}
-                                >
-                                  {p.observacao_teste}
-                                </span>
-                              )}
-                            </div>
-                          )}
-                        </td>
-
-                        {/* Blindagem v0.0.6: Exclusivo do Admin */}
-                        {isAdmin && (
-                          <td className="py-3 px-2 text-xs">
-                            {isTeste ? (
-                              <span className="font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                                Ajuda Custo: {formatCurrencyBRL(p.ajuda_custo || 50)}
-                              </span>
-                            ) : p.valor_negociado ? (
-                              <span className="font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                                Negociado: {formatCurrencyBRL(p.valor_negociado)}
-                              </span>
-                            ) : (
-                              <span className="text-slate-400">Tabela do posto</span>
+                            {p.telefone && (
+                              <div className="text-[11px] text-slate-500 flex items-center gap-1.5 mt-0.5">
+                                <Phone className="w-3 h-3 text-slate-400 shrink-0" />
+                                <span>{p.telefone}</span>
+                              </div>
                             )}
                           </td>
-                        )}
 
-                        <td className="py-3 px-3 text-right space-x-1 whitespace-nowrap sticky right-0 z-20 bg-white group-hover:bg-slate-50 shadow-[-2px_0_4px_-1px_rgba(0,0,0,0.06)]">
-                          {/* Botão único de Reenviar Convite (link de primeiro acesso / criar senha) */}
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            title={
-                              !p.verified
-                                ? 'Reenviar link de primeiro acesso para criação de senha'
-                                : 'Reenviar link de acesso por e-mail'
-                            }
-                            disabled={actionLoadingId === `invite-${p.id}`}
-                            className="text-slate-700 border-slate-200 hover:bg-slate-100 text-xs h-8 px-2"
-                            onClick={() => handleResendInvite(p)}
-                          >
-                            <Mail className="w-3.5 h-3.5 mr-1 text-primary" />
-                            Reenviar Convite
-                          </Button>
-
-                          {/* Bloquear / Desbloquear (Apenas Admin) */}
-                          {isAdmin &&
-                            (p.status === 'bloqueado' ? (
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                disabled={actionLoadingId === p.id}
-                                className="text-emerald-700 border-emerald-200 hover:bg-emerald-50 text-xs h-8"
-                                onClick={() => handleToggleBlock(p)}
-                              >
-                                <Unlock className="w-3.5 h-3.5 mr-1 text-emerald-600" />
-                                Desbloquear
-                              </Button>
+                          <td className="py-3 px-2 text-xs font-mono">
+                            {p.cpf ? (
+                              <span className="text-slate-800 font-medium">
+                                {isAdmin ? formatarCPF(p.cpf) : mascararCPF(p.cpf)}
+                              </span>
                             ) : (
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                disabled={actionLoadingId === p.id}
-                                className="text-rose-700 border-rose-200 hover:bg-rose-50 text-xs h-8"
-                                onClick={() => handleToggleBlock(p)}
-                              >
-                                <Lock className="w-3.5 h-3.5 mr-1 text-rose-600" />
-                                Bloquear
-                              </Button>
-                            ))}
+                              <span className="text-slate-400 italic">Não inf.</span>
+                            )}
+                          </td>
 
-                          {/* Botão de Avaliação de Gate / Edição de Pro */}
-                          <Button
-                            variant="default"
-                            size="sm"
-                            className="text-xs h-8"
-                            onClick={() => openEditModal(p)}
-                          >
-                            <Edit className="w-3.5 h-3.5 mr-1" />
-                            Editar & Gate
-                          </Button>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
+                          <td className="py-3 px-2">
+                            <div className="flex flex-wrap gap-1 max-w-[180px]">
+                              {funcsList.map((fn, idx) => (
+                                <span
+                                  key={idx}
+                                  className="inline-flex items-center text-[10px] font-medium bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200"
+                                >
+                                  {fn}
+                                </span>
+                              ))}
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-2 text-xs text-slate-600">
+                            <div className="flex items-center gap-1">
+                              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                              <span className="truncate max-w-[130px]" title={localTexto}>
+                                {localTexto}
+                              </span>
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-2">
+                            <div className="flex flex-col gap-1 items-start">
+                              <div className="flex items-center gap-1">
+                                {isAtivo && (
+                                  <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-[10px]">
+                                    Ativo
+                                  </Badge>
+                                )}
+                                {isTeste && (
+                                  <Badge className="bg-amber-100 text-amber-800 border-amber-200 text-[10px]">
+                                    {(() => {
+                                      const diasTeste = Number(p.periodo_teste_dias) || 0
+                                      let restam = 0
+                                      if (p.created && diasTeste > 0) {
+                                        const createdMs = new Date(
+                                          p.created.replace(' ', 'T'),
+                                        ).getTime()
+                                        const diffDias = Math.floor(
+                                          (Date.now() - createdMs) / (1000 * 60 * 60 * 24),
+                                        )
+                                        restam = Math.max(0, diasTeste - diffDias)
+                                      }
+                                      return `Em Teste (restam ${restam} ${restam === 1 ? 'dia' : 'dias'})`
+                                    })()}
+                                  </Badge>
+                                )}
+                                {isSuspenso && (
+                                  <Badge className="bg-rose-100 text-rose-800 border-rose-200 text-[10px]">
+                                    Suspenso
+                                  </Badge>
+                                )}
+                                {isBloqueado && (
+                                  <Badge className="bg-slate-800 text-white text-[10px]">
+                                    Bloqueado
+                                  </Badge>
+                                )}
+                              </div>
+
+                              {/* Badge de Verificação de E-mail */}
+                              {p.verified ? (
+                                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300 text-[10px] font-medium flex items-center gap-1">
+                                  <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" />
+                                  E-mail verificado
+                                </Badge>
+                              ) : (
+                                <Badge className="bg-amber-50 text-amber-800 border-amber-300 text-[10px] font-medium flex items-center gap-1">
+                                  <AlertTriangle className="w-2.5 h-2.5 text-amber-600" />
+                                  E-mail não verificado
+                                </Badge>
+                              )}
+
+                              {/* Registro de Último Acesso */}
+                              <div
+                                className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5"
+                                title={
+                                  p.ultimo_acesso
+                                    ? `Último login em ${formatDateTimeBR(p.ultimo_acesso)}`
+                                    : 'Profissional ainda não acessou o sistema'
+                                }
+                              >
+                                <Clock className="w-2.5 h-2.5 text-slate-400 shrink-0" />
+                                <span>
+                                  {p.ultimo_acesso
+                                    ? `Último acesso: ${formatDateTimeBR(p.ultimo_acesso)}`
+                                    : 'Nunca acessou'}
+                                </span>
+                              </div>
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-2">
+                            <div className="text-xs text-slate-700 flex flex-col gap-0.5">
+                              <div className="flex items-center gap-1.5">
+                                <FileText className="w-3.5 h-3.5 text-slate-400" />
+                                <span className="font-semibold text-slate-800">
+                                  {docsVerificados} de {docs.length || 3}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1 text-[10px]">
+                                {docsPendentes > 0 && (
+                                  <span className="text-amber-600 font-medium">
+                                    {docsPendentes} pendente(s)
+                                  </span>
+                                )}
+                                {docsRejeitados > 0 && (
+                                  <span className="text-rose-600 font-medium">
+                                    {docsRejeitados} recusado(s)
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-2 text-xs text-slate-600">
+                            {isTeste ? (
+                              <div className="flex flex-col gap-0.5">
+                                <span className="text-amber-800 font-medium">
+                                  {p.periodo_teste_dias === 0
+                                    ? 'Sem teste (ativa imediata)'
+                                    : `${p.periodo_teste_dias || 10} dias probatórios`}
+                                </span>
+                                {p.periodo_teste_dias && p.periodo_teste_dias > 0 && (
+                                  <span className="text-[10px] text-amber-700 font-semibold">
+                                    {(() => {
+                                      const diasTeste = Number(p.periodo_teste_dias) || 0
+                                      let restam = 0
+                                      if (p.created && diasTeste > 0) {
+                                        const createdMs = new Date(
+                                          p.created.replace(' ', 'T'),
+                                        ).getTime()
+                                        const diffDias = Math.floor(
+                                          (Date.now() - createdMs) / (1000 * 60 * 60 * 24),
+                                        )
+                                        restam = Math.max(0, diasTeste - diffDias)
+                                      }
+                                      return `restam ${restam} ${restam === 1 ? 'dia' : 'dias'}`
+                                    })()}
+                                  </span>
+                                )}
+                              </div>
+                            ) : (
+                              <div className="flex flex-col gap-0.5">
+                                <span className="text-emerald-700 font-medium flex items-center gap-1">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />{' '}
+                                  Concluído
+                                </span>
+                                {p.observacao_teste && (
+                                  <span
+                                    className="text-[10px] text-slate-500"
+                                    title={p.observacao_teste}
+                                  >
+                                    {p.observacao_teste}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </td>
+
+                          {/* Blindagem v0.0.6: Exclusivo do Admin */}
+                          {isAdmin && (
+                            <td className="py-3 px-2 text-xs">
+                              {isTeste ? (
+                                <span className="font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                                  Ajuda Custo: {formatCurrencyBRL(p.ajuda_custo || 50)}
+                                </span>
+                              ) : p.valor_negociado ? (
+                                <span className="font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                  Negociado: {formatCurrencyBRL(p.valor_negociado)}
+                                </span>
+                              ) : (
+                                <span className="text-slate-400">Tabela do posto</span>
+                              )}
+                            </td>
+                          )}
+
+                          <td className="py-3 px-3 text-right space-x-1 whitespace-nowrap sticky right-0 z-20 bg-white group-hover:bg-slate-50 shadow-[-2px_0_4px_-1px_rgba(0,0,0,0.06)]">
+                            {/* Botão único de Reenviar Convite (link de primeiro acesso / criar senha) */}
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              title={
+                                !p.verified
+                                  ? 'Reenviar link de primeiro acesso para criação de senha'
+                                  : 'Reenviar link de acesso por e-mail'
+                              }
+                              disabled={actionLoadingId === `invite-${p.id}`}
+                              className="text-slate-700 border-slate-200 hover:bg-slate-100 text-xs h-8 px-2"
+                              onClick={() => handleResendInvite(p)}
+                            >
+                              <Mail className="w-3.5 h-3.5 mr-1 text-primary" />
+                              Reenviar Convite
+                            </Button>
+
+                            {/* Bloquear / Desbloquear (Apenas Admin) */}
+                            {isAdmin &&
+                              (p.status === 'bloqueado' ? (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  disabled={actionLoadingId === p.id}
+                                  className="text-emerald-700 border-emerald-200 hover:bg-emerald-50 text-xs h-8"
+                                  onClick={() => handleToggleBlock(p)}
+                                >
+                                  <Unlock className="w-3.5 h-3.5 mr-1 text-emerald-600" />
+                                  Desbloquear
+                                </Button>
+                              ) : (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  disabled={actionLoadingId === p.id}
+                                  className="text-rose-700 border-rose-200 hover:bg-rose-50 text-xs h-8"
+                                  onClick={() => handleToggleBlock(p)}
+                                >
+                                  <Lock className="w-3.5 h-3.5 mr-1 text-rose-600" />
+                                  Bloquear
+                                </Button>
+                              ))}
+
+                            {/* Botão de Avaliação de Gate / Edição de Pro */}
+                            <Button
+                              variant="default"
+                              size="sm"
+                              className="text-xs h-8"
+                              onClick={() => openEditModal(p)}
+                            >
+                              <Edit className="w-3.5 h-3.5 mr-1" />
+                              Editar & Gate
+                            </Button>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>
