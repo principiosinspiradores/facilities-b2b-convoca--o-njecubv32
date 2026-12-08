@@ -986,6 +986,19 @@ export default function ConferenciaPontoPage() {
     setCarregandoElegiveis(false)
   }
 
+  // Falta retroativa (dia anterior, sem chegada e sem saída): monta o objeto compatível
+  // com ItemSemChegada a partir do ItemSemSaida e reutiliza o mesmo modal de 2 etapas
+  const abrirModalFaltaRetroativa = (item: ItemSemSaida) => {
+    abrirModalFalta({
+      convocacaoId: item.convocacaoId,
+      convocacao: item.convocacao,
+      escala: item.escala,
+      posto: item.posto,
+      pro: item.pro,
+      minutosDesdeInicio: 0,
+    })
+  }
+
   // Fechar modal de falta resetando estados
   const fecharModalFalta = () => {
     if (isConfirmingFalta) return
@@ -1877,7 +1890,7 @@ export default function ConferenciaPontoPage() {
                       )}
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
                       <Button
                         size="sm"
                         variant="outline"
@@ -1887,6 +1900,19 @@ export default function ConferenciaPontoPage() {
                         <LogOut className="w-3.5 h-3.5 mr-1 text-blue-600" />
                         Registrar saída manual
                       </Button>
+                      {/* Falta retroativa: somente dia anterior sem chegada registrada
+                          (quem chegou e ficou sem saída continua só com saída manual) */}
+                      {item.deDiaAnterior && !item.pontoChegada && (
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => abrirModalFaltaRetroativa(item)}
+                          className="h-7 text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-xs"
+                        >
+                          <UserX className="w-3.5 h-3.5 mr-1" />
+                          Registrar Falta (No-Show)
+                        </Button>
+                      )}
                     </div>
                   </div>
                 ))}
