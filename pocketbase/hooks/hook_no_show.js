@@ -793,6 +793,129 @@ onRecordUpdate((e) => {
       console.log('[PUSH] Erro geral ao enviar push de falta:', errPushFalta)
     }
 
+    // Notificação Push de Falta (no-show) para a PRO vinculada à convocação (mesmo mecanismo: push_outbox + VAPID)
+    // Pulada sem erro quando a convocação não tem pro vinculada.
+    try {
+      if (proId) {
+        const VAPID = VAPID_LIB
+        const creds = VAPID.getVapidCredentials()
+        if (!creds.publicKey || !creds.privateKey) {
+          console.log('[PUSH] VAPID não configurado — push da pro de falta abortado')
+        } else {
+          let postoNomePro = 'Posto'
+          let dataEscalaPro = ''
+          try {
+            const escPro = $app.findRecordById('escalas', escalaId)
+            const dataEscalaRawPro = escPro.getString('data').slice(0, 10)
+            let formatarDataBRPro = (s) => s
+            try {
+              if (typeof DataBRExports !== 'undefined' && DataBRExports.formatarDataBR) {
+                formatarDataBRPro = DataBRExports.formatarDataBR
+              } else if (typeof require !== 'undefined') {
+                formatarDataBRPro = require(`${__hooks}/lib_data_br.js`).formatarDataBR
+              }
+            } catch (_) {}
+            dataEscalaPro = formatarDataBRPro(dataEscalaRawPro)
+            const posPro = $app.findRecordById('postos', escPro.getString('posto'))
+            postoNomePro = posPro.getString('nome')
+          } catch (_) {}
+
+          // Prazo de envio de atestado vem da config real (settings.prazo_atestado_horas)
+          let prazoAtestadoHoras = 48
+          try {
+            const settingsListPro = $app.findRecordsByFilter(
+              'settings',
+              'id != ""',
+              '-created',
+              1,
+              0,
+            )
+            if (settingsListPro && settingsListPro.length > 0) {
+              prazoAtestadoHoras = settingsListPro[0].getFloat('prazo_atestado_horas') || 48
+            }
+          } catch (_) {}
+
+          const pushTitlePro = 'Falta registrada (No-show)'
+          const pushBodyPro = `Falta registrada no turno ${postoNomePro} em ${dataEscalaPro} — envie seu atestado em até ${prazoAtestadoHoras}h para abonar a multa.`
+          const pushUrlPro = '/convocacoes'
+          const pushTagPro = 'falta-noshow-pro-' + record.id
+
+          const proSubs = $app.findRecordsByFilter(
+            'push_subscriptions',
+            "user = '" + proId + "'",
+            '-created',
+            20,
+            0,
+          )
+          for (let s = 0; s < proSubs.length; s++) {
+            const subPro = proSubs[s]
+            const epPro = subPro.getString('endpoint')
+
+            // 1. Gravar na fila push_outbox
+            try {
+              const outboxColPro = $app.findCollectionByNameOrId('push_outbox')
+              const outboxRecPro = new Record(outboxColPro)
+              outboxRecPro.set('user', proId)
+              outboxRecPro.set('endpoint', epPro)
+              outboxRecPro.set('title', pushTitlePro)
+              outboxRecPro.set('body', pushBodyPro)
+              outboxRecPro.set('url', pushUrlPro)
+              outboxRecPro.set('tag', pushTagPro)
+              outboxRecPro.set('lido', false)
+              $app.save(outboxRecPro)
+            } catch (outboxErrPro) {
+              console.log('[PUSH] Erro ao gravar push_outbox de falta da pro:', outboxErrPro)
+            }
+
+            // 2. Disparo HTTP assinado com VAPID
+            const pushResPro = VAPID.sendPushNotification(
+              epPro,
+              {
+                title: pushTitlePro,
+                body: pushBodyPro,
+                url: pushUrlPro,
+                icon: '/favicon.ico',
+                badge: '/favicon.ico',
+                tag: pushTagPro,
+              },
+              { urgency: 'high', ttl: 86400 },
+            )
+
+            if (pushResPro.success) {
+              console.log(
+                '[PUSH] Push de falta no-site da pro entregue (HTTP ' +
+                  pushResPro.statusCode +
+                  ') para sub ' +
+                  subPro.id,
+              )
+            } else if (pushResPro.expired) {
+              console.log(
+                '[PUSH] Subscrição da pro expirada (HTTP ' +
+                  pushResPro.statusCode +
+                  ') para sub ' +
+                  subPro.id +
+                  '. Removendo.',
+              )
+              try {
+                $app.delete(subPro)
+              } catch (_) {}
+            } else {
+              console.log(
+                '[PUSH] Falha (status ' +
+                  pushResPro.statusCode +
+                  ', erro: ' +
+                  (pushResPro.error || pushResPro.rawText || 'não especificado') +
+                  ') ao enviar push de falta da pro para sub ' +
+                  subPro.id,
+              )
+            }
+          }
+        }
+      }
+    } catch (errPushFaltaPro) {
+      console.log('[PUSH] Erro geral ao enviar push de falta para a pro:', errPushFaltaPro)
+    }
+
     // 0. Ler valor da multa por falta configurado em settings
     let valorMulta = 50
     try {
