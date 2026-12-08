@@ -1,0 +1,1 @@
+Arquivo temporário apenas para habilitar a execução do pipeline de QA nesta rodada de validação. Será removido imediatamente após — nenhuma alteração de código.
