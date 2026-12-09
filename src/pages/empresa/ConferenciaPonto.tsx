@@ -623,12 +623,174 @@ export default function ConferenciaPontoPage() {
         if (dataPonto < filtroDataInicio) return false
       }
 
-      if (filtroDataFim) {
-        const dataPonto = getDataSPDoTimestamp(p.timestamp_real)
-        if (dataPonto > filtroDataFim) return false
-      }
+  // Contadores
+  const qtdSuspeitos = useMemo(
+    () => pontosBase.filter((p) => p.horario_suspeito).length,
+    [pontosBase],
+  )
+  const qtdForaCerca = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.dentro_raio === false ||
+          (p.ocorrencia && p.ocorrencia.toLowerCase().includes('fora da cerca')),
+      ).length,
+    [pontosBase],
+  )
+  const qtdForaJanela = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.fora_janela === true ||
+          (p.ocorrencia &&
+            (p.ocorrencia.toLowerCase().includes('fora da janela') ||
+              p.ocorrencia.toLowerCase().includes('horário divergente'))),
+      ).length,
+    [pontosBase],
+  )
+  const qtdOffline = useMemo(
+    () => pontosBase.filter((p) => p.batido_offline === true).length,
+    [pontosBase],
+  )
+  const qtdAtraso = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.atraso_sincronizacao_minutos !== undefined &&
+          p.atraso_sincronizacao_minutos !== null &&
+          p.atraso_sincronizacao_minutos >= 15,
+      ).length,
+    [pontosBase],
+  )
 
+  const atestadosFiltrados = useMemo(() => {
+    return atestados.filter((a) => {
+      if (filtroAtestadoStatus !== 'todos' && a.status_validacao !== filtroAtestadoStatus)
+        return false
+      return true
+    })
+  }, [atestados, filtroAtestadoStatus])
+
+  const alertasPresencaSemConvocacao = useMemo(() => {
+=======
+  // Contadores
+  const qtdSuspeitos = useMemo(
+    () => pontosBase.filter((p) => p.horario_suspeito).length,
+    [pontosBase],
+  )
+  const qtdForaCerca = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.dentro_raio === false ||
+          (p.ocorrencia && p.ocorrencia.toLowerCase().includes('fora da cerca')),
+      ).length,
+    [pontosBase],
+  )
+  const qtdForaJanela = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.fora_janela === true ||
+          (p.ocorrencia &&
+            (p.ocorrencia.toLowerCase().includes('fora da janela') ||
+              p.ocorrencia.toLowerCase().includes('horário divergente'))),
+      ).length,
+    [pontosBase],
+  )
+  const qtdOffline = useMemo(
+    () => pontosBase.filter((p) => p.batido_offline === true).length,
+    [pontosBase],
+  )
+  const qtdAtraso = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.atraso_sincronizacao_minutos !== undefined &&
+          p.atraso_sincronizacao_minutos !== null &&
+          p.atraso_sincronizacao_minutos >= 15,
+      ).length,
+    [pontosBase],
+  )
+
+  const atestadosFiltrados = useMemo(() => {
+    return atestados.filter((a) => {
+      if (filtroAtestadoStatus !== 'todos' && a.status_validacao !== filtroAtestadoStatus)
+        return false
+      return true
+    })
+  }, [atestados, filtroAtestadoStatus])
+
+  const alertasPresencaSemConvocacao = useMemo(() => {
+
+    [pontosBase],
+  )
+  const qtdOffline = useMemo(
+=======
+  if (filtroDataFim) {
+    const dataPonto = getDataSPDoTimestamp(p.timestamp_real)
+    if (dataPonto > filtroDataFim) return false
+  }
+
+  return true
 }, [pontos, periodoSel, filtroPosto, filtroPro, filtroStatus, filtroDataInicio, filtroDataFim])
+
+  // Contadores
+  const qtdSuspeitos = useMemo(
+    () => pontosBase.filter((p) => p.horario_suspeito).length,
+    [pontosBase],
+  )
+  const qtdForaCerca = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.dentro_raio === false ||
+          (p.ocorrencia && p.ocorrencia.toLowerCase().includes('fora da cerca')),
+      ).length,
+    [pontosBase],
+  )
+  const qtdForaJanela = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.fora_janela === true ||
+          (p.ocorrencia &&
+            (p.ocorrencia.toLowerCase().includes('fora da janela') ||
+              p.ocorrencia.toLowerCase().includes('horário divergente'))),
+      ).length,
+    [pontosBase],
+  )
+  const qtdOffline = useMemo(
+    () => pontosBase.filter((p) => p.batido_offline === true).length,
+    [pontosBase],
+  )
+  const qtdAtraso = useMemo(
+    () =>
+      pontosBase + N contadores usam pontosBase (sem filtro de origem)
+  const qtdAtraso = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.atraso_sincronizacao_minutos !== undefined &&
+          p.atraso_sincronizacao_minutos !== null &&
+          p.atraso_sincronizacao_minutos >= 15,
+      ).length,
+    [pontosBase],
+  )
+
+  const atestadosFiltrados = useMemo(() => {
+    return atestados.filter((a) => {
+      if (filtroAtestadoStatus !== 'todos' && a.status_validacao !== filtroAtestadoStatus)
+        return false
+      return true
+    })
+  }, [atestados, filtroAtestadoStatus])
+
+  const alertasPresencaSemConvocacao = useMemo(() => {
+    return pontos.filter(
+      (p) => p.aviso_sem_convocacao && (!p.status_validacao || p.status_validacao === 'alerta'),
+    )
+  }, [pontos])
 =======
 }, [pontos, periodoSel, filtroPosto, filtroPro, filtroStatus, filtroDataInicio, filtroDataFim])
 
