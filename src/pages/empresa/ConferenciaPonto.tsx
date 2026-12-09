@@ -628,9 +628,7 @@ export default function ConferenciaPontoPage() {
         if (dataPonto > filtroDataFim) return false
       }
 
-      return true
-    })
-  const alertasPresencaSemConvocacao = useMemo(() => {
+}, [pontos, periodoSel, filtroPosto, filtroPro, filtroStatus, filtroDataInicio, filtroDataFim])
 =======
 }, [pontos, periodoSel, filtroPosto, filtroPro, filtroStatus, filtroDataInicio, filtroDataFim])
 
