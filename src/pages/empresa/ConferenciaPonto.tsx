@@ -591,33 +591,98 @@ export default function ConferenciaPontoPage() {
     })
   }
 
+  // Lista base dos contadores: pontos recortada pelos mesmos filtros da tabela
+  // (período, posto, profissional, status de validação e datas customizadas),
+  // mas SEM o filtro de origem — para o clique no cartão seguir funcionando
+  // como drill-down sem encolher o próprio número.
+  const pontosBase = useMemo(() => {
+    const janelaPeriodo =
+      periodoSel === 'hoje' || periodoSel === 'semana' || periodoSel === 'mes'
+        ? calcularJanelaPeriodo(periodoSel, filtroDataInicio, filtroDataFim)
+        : null
+    return pontos.filter((p) => {
+      const escala = p.expand?.escala
+      const postoId = escala?.posto
+
+      if (janelaPeriodo) {
+        const dataPontoSP = getDataSPDoTimestamp(p.timestamp_real)
+        if (dataPontoSP < janelaPeriodo.inicio.slice(0, 10)) return false
+        if (dataPontoSP > janelaPeriodo.fim.slice(0, 10)) return false
+      }
+
+      if (filtroPosto !== 'todos' && postoId !== filtroPosto) return false
+      if (filtroPro !== 'todos' && p.pro !== filtroPro) return false
+
+      if (filtroStatus !== 'todos') {
+        const status = p.status_validacao || 'valido'
+        if (status !== filtroStatus) return false
+      }
+
+      if (filtroDataInicio) {
+        const dataPonto = getDataSPDoTimestamp(p.timestamp_real)
+        if (dataPonto < filtroDataInicio) return false
+      }
+
+      if (filtroDataFim) {
+        const dataPonto = getDataSPDoTimestamp(p.timestamp_real)
+        if (dataPonto > filtroDataFim) return false
+      }
+
+      return true
+    })
+  }, [pontos, periodoSel, filtroPosto, filtroPro, filtroStatus, filtroDataInicio, filtroDataFim])
+
   // Contadores
-  const qtdOffline = useMemo(() => pontos.filter((p) => p.batido_offline).length, [pontos])
-  const qtdAtraso = useMemo(
-    () => pontos.filter((p) => (p.atraso_sincronizacao_minutos || 0) >= 15).length,
-    [pontos],
+  const qtdSuspeitos = useMemo(
+    () => pontosBase.filter((p) => p.horario_suspeito).length,
+    [pontosBase],
   )
-  const qtdSuspeitos = useMemo(() => pontos.filter((p) => p.horario_suspeito).length, [pontos])
   const qtdForaCerca = useMemo(
     () =>
-      pontos.filter(
+      pontosBase.filter(
         (p) =>
           p.dentro_raio === false ||
           (p.ocorrencia && p.ocorrencia.toLowerCase().includes('fora da cerca')),
       ).length,
-    [pontos],
+    [pontosBase],
   )
   const qtdForaJanela = useMemo(
     () =>
-      pontos.filter(
+      pontosBase.filter(
         (p) =>
           p.fora_janela === true ||
           (p.ocorrencia &&
             (p.ocorrencia.toLowerCase().includes('fora da janela') ||
               p.ocorrencia.toLowerCase().includes('horário divergente'))),
       ).length,
-    [pontos],
+    [pontosBase],
   )
+=======
+  const qtdSuspeitos = useMemo(
+    () => pontosBase.filter((p) => p.horario_suspeito).length,
+    [pontosBase],
+  )
+  const qtdForaCerca = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.dentro_raio === false ||
+          (p.ocorrencia && p.ocorrencia.toLowerCase().includes('fora da cerca')),
+      ).length,
+    [pontosBase],
+  )
+  const qtdForaJanela = useMemo(
+    () =>
+      pontosBase.filter(
+        (p) =>
+          p.fora_janela === true ||
+          (p.ocorrencia &&
+            (p.ocorrencia.toLowerCase().includes('fora da janela') ||
+              p.ocorrencia.toLowerCase().includes('horário divergente'))),
+      ).length,
+    [pontosBase],
+  )
+=======
 
   const atestadosFiltrados = useMemo(() => {
     return atestados.filter((a) => {
