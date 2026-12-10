@@ -736,10 +736,6 @@ export default function ConferenciaPontoPage() {
     })
   }, [atestados, filtroAtestadoStatus])
 
-  const alertasPresencaSemConvocacao = useMemo(() => {
-
-    [pontosBase],
-  )
   const qtdOffline = useMemo(
 =======
   if (filtroDataFim) {
