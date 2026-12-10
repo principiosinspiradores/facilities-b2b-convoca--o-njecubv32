@@ -1,11 +1,393 @@
-  const atestadosFiltrados = useMemo(() => {
-    [pontosBase],
-  )
-  const qtdOffline = useMemo(
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
 =======
   const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
 import pb from '@/lib/pocketbase/client'
 import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+=======
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+=======
+  const qtdOffline = useMemo(import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import pb from '@/lib/pocketbase/client'
+import {
+  PontoRecord,
+  PontoRecord,
+  PostoRecord,
+  UserRecord,
+  PontoRecord,
+  PostoRecord,
+  UserRecord,
   PontoRecord,
   PostoRecord,
   UserRecord,
@@ -15,6 +397,2128 @@ import {
 } from '@/types/facilities'
 import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
 import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, that jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList cortes, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } e 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/So_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada only for
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtime'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  Shield recuperation,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: path
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/new from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, always getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { gotqtdOffline import from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsCorigentext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from tailwind
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+ SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | dedo anterior
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  Alert template
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from tailwind
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from tailwind
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, that jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from tailwind
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  checkCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(timestamp))
+}
+
+// Janela natural do período selecionado (fuso America/Sao_Paulo), sem piso — usada para
+// o recorte da tabela em memória e como base da janela enviada ao servidor
+function calcularJanelaPeriodo(
+  periodo: 'hoje' | 'semana' | 'mes' | 'custom' | 'todos',
+  dataInicioCustom: string,
+  dataFimCustom: string,
+): { inicio: string; fim: string } {
+  const hojeIso = getDataHojeSP()
+} from '@/types/facilities'
+import { listarAtestados, validarAtestado, getAtestadoArquivoUrl } from '@/services/atestados'
+import { useAuth } from '@/contexts/AuthContext'
+import { useRealtime } from '@/hooks/use-realtimE'
+import { useSettings } from '@/contexts/SettingsContext'
+import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
+import { getCoordenadasPosto } from '@/services/ponto'
+import { Card, CardContent } from tailwind
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { toast } from '@/hooks/use-toast'
+import {
+  Clock,
+  Download,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Eye,
+  RefreshCw,
+  WifiOff,
+  ShieldAlert,
+  FileText,
+  ExternalLink,
+  UserCheck,
+  UserX,
+  LogOut,
+} from 'lucide-react'
+
+interface ItemSemChegada {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  minutosDesdeInicio: number
+}
+
+interface ItemSemSaida {
+  convocacaoId: string
+  convocacao: ConvocacaoRecord
+  escala: EscalaRecord
+  posto: PostoRecord
+  pro: UserRecord | undefined
+  horaChegadaFormatada?: string
+  pontoChegada?: PontoRecord
+  deDiaAnterior?: boolean
+}
+
+// Data (ISO yyyy-mm-dd) de um timestamp no fuso America/Sao_Paulo — única fonte de
+// verdade para comparar datas de pontos com janelas de filtro (evita o .slice(0,10)
+// em UTC, que jogaria pontos de 21h–23h59 SP para o dia seguinte)
+function getDataSPDoTimestamp(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new
 import { useRealtime } from '@/hooks/use-realtime'
 import { useSettings } from '@/contexts/SettingsContext'
 import { formatDateBR, formatCurrencyBRL, getDataHojeSP } from '@/lib/formatters'
