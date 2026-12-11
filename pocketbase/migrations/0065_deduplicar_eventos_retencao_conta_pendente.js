@@ -3,75 +3,57 @@
 // evento `retencao_conta_pendente` novo para cada payout retido sem verificar se já
 // existia, acumulando duplicados. Esta migration é IDEMPOTENTE e remove APENAS os
 // registros DUPLICADOS de `retencao_conta_pendente` em `payment_events` (mesmo
-// payout), mantendo exatamente 1 (o mais antigo) de cada grupo. Nenhum outro dado é
-// tocado e, em banco vazio (sem eventos desse tipo), ela é um no-op.
+// payout), mantendo exatamente 1 (o mais antigo, = menor rowid) de cada grupo.
+// Nenhum outro dado é tocado e, em banco vazio, ela é um no-op.
 //
-// IMPORTANTE (performance): a coleção tem dezenas de milhares de eventos desse tipo,
-// então o processamento é feito em LOTES paginados (findRecordsByFilter com filtro
-// por `tipo`, que usa o índice idx_payment_events_tipo). A tabela é append-only
-// (eventos nunca são atualizados), logo a ordem natural (rowid ascendente)
-// corresponde à ordem de criação — o primeiro evento de cada payout encontrado é o
-// mais antigo. Apagar durante a varredura desloca o rowid das linhas seguintes;
-// para não pular registros, cada rodada avança pelo total processado, recalculando
-// o offset dentro do próprio bloco de leitura.
+// NOTA DE PERFORMANCE: a tabela tem DEZENAS DE MILHARES de eventos desse tipo —
+// varredura em JS (findRecordsByFilter sem limite) estoura o timeout de 30s do
+// apply. Por isso a limpeza usa SQL set-based (GROUP BY payout) e o índice único
+// é criado por DDL direto (a assinatura de addIndex neste ambiente coloca o 4º
+// argumento na posição errada — ver 0066).
 migrate(
   (app) => {
-    const FILTRO = "tipo = 'retencao_conta_pendente'"
-    const TAM_LOTE = 500
+    const TIPO = 'retencao_conta_pendente'
 
-    // Guarda de duplicados no nível do banco: índice único PARCIAL (apenas para
-    // tipo = 'retencao_conta_pendente') impede que o acúmulo volte a acontecer.
-    // Idempotente: cria apenas se ainda não existir.
+    // 1) Limpeza idempotente: mantém apenas o evento mais antigo (menor rowid) por
+    // payout. A tabela é append-only (eventos nunca são atualizados), logo rowid
+    // ascendente = ordem de criação.
+    try {
+      const res = app
+        .db()
+        .newQuery(
+          'DELETE FROM `payment_events` WHERE `tipo` = {:t1} AND `rowid` NOT IN (SELECT MIN(`rowid`) FROM `payment_events` WHERE `tipo` = {:t2} GROUP BY `payout`)',
+        )
+        .bind({ t1: TIPO, t2: TIPO })
+        .execute()
+      let n = 0
+      if (res) {
+        if (typeof res.rowsAffected === 'function') n = res.rowsAffected()
+        else if (res.rowsAffected) n = res.rowsAffected
+      }
+      console.log('[0065] Dedup retencao_conta_pendente: ' + n + ' duplicados apagados')
+    } catch (eDedup) {
+      console.log('[0065] Erro na deduplicação: ' + String(eDedup))
+      throw eDedup
+    }
+
+    // 2) Guarda de duplicados no nível do banco: índice único PARCIAL por payout
+    // (apenas para tipo = 'retencao_conta_pendente'). Criado via DDL direto para
+    // garantir a coluna correta (`payout`). Idempotente: substitui somente a
+    // definição com este mesmo nome.
     try {
       const col = app.findCollectionByNameOrId('payment_events')
-      const jaExiste = (col.indexes || []).some((idx) =>
-        idx.includes('uq_payment_events_retencao_payout'),
-      )
-      if (!jaExiste) {
-        col.addIndex(
-          'uq_payment_events_retencao_payout',
-          ['payout'],
-          true,
-          "tipo = 'retencao_conta_pendente'",
-        )
-        app.save(col)
-      }
+      const IDX_NAME = 'uq_payment_events_retencao_payout'
+      const IDX_DDL =
+        "CREATE UNIQUE INDEX `uq_payment_events_retencao_payout` ON `payment_events` (`payout`) WHERE `tipo` = 'retencao_conta_pendente'"
+      const atuais = col.indexes || []
+      const filtrados = atuais.filter((ix) => !ix.includes(IDX_NAME))
+      filtrados.push(IDX_DDL)
+      col.indexes = filtrados
+      app.save(col)
     } catch (eIdx) {
       console.log('[0065] Aviso ao criar índice de deduplicação: ' + String(eIdx))
     }
-
-    // Limpeza idempotente: para cada payout com mais de 1 evento, manter o mais
-    // antigo e apagar só os extras.
-    let mantidos = 0
-    let apagados = 0
-    let processados = 0
-    const vistosGlobal = {}
-    let lote
-    do {
-      const offsetDaRodada = processados - apagados
-      lote = app.findRecordsByFilter('payment_events', FILTRO, '', TAM_LOTE, offsetDaRodada)
-      if (!lote || lote.length === 0) break
-
-      for (let i = 0; i < lote.length; i++) {
-        processados++
-        const payoutId = lote[i].getString('payout')
-        if (vistosGlobal[payoutId]) {
-          app.delete(lote[i])
-          apagados++
-        } else {
-          vistosGlobal[payoutId] = true
-          mantidos++
-        }
-      }
-    } while (lote.length === TAM_LOTE && apagados < 200000)
-
-    console.log(
-      '[0065] Dedup retencao_conta_pendente: ' +
-        mantidos +
-        ' mantidos, ' +
-        apagados +
-        ' duplicados apagados',
-    )
   },
   (app) => {
     // Down: no-op deliberado — nunca recriar eventos apagados (dados não podem

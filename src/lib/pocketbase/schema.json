@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:02:42.658Z",
+  "generatedAt": "2026-12-11T22:12:56.623Z",
   "collections": [
     {
       "name": "users",
@@ -781,7 +781,7 @@
       "indexes": [
         "CREATE INDEX idx_payment_events_tipo ON payment_events (tipo)",
         "CREATE INDEX idx_payment_events_payout ON payment_events (payout)",
-        "CREATE UNIQUE INDEX `uq_payment_events_retencao_payout` ON `payment_events` (true) WHERE tipo = 'retencao_conta_pendente'"
+        "CREATE UNIQUE INDEX `uq_payment_events_retencao_payout` ON `payment_events` (`payout`) WHERE `tipo` = 'retencao_conta_pendente'"
       ]
     },
     {
