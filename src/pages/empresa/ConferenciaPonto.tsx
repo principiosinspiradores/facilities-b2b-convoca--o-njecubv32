@@ -591,32 +591,68 @@ export default function ConferenciaPontoPage() {
     })
   }
 
+  // Base dos contadores dos cartões: aplica período, posto, profissional e status escolhidos
+  // na tela (sem o filtro de origem do próprio cartão, para não zerar os outros indicadores).
+  const pontosContadores = useMemo(() => {
+    const janelaPeriodo =
+      periodoSel === 'hoje' || periodoSel === 'semana' || periodoSel === 'mes'
+        ? calcularJanelaPeriodo(periodoSel, filtroDataInicio, filtroDataFim)
+        : null
+    return pontos.filter((p) => {
+      if (janelaPeriodo) {
+        const dataPontoSP = getDataSPDoTimestamp(p.timestamp_real)
+        if (dataPontoSP < janelaPeriodo.inicio.slice(0, 10)) return false
+        if (dataPontoSP > janelaPeriodo.fim.slice(0, 10)) return false
+      }
+      const postoId = p.expand?.escala?.posto
+      if (filtroPosto !== 'todos' && postoId !== filtroPosto) return false
+      if (filtroPro !== 'todos' && p.pro !== filtroPro) return false
+      if (filtroStatus !== 'todos') {
+        const status = p.status_validacao || 'valido'
+        if (status !== filtroStatus) return false
+      }
+      if (filtroDataInicio) {
+        if (getDataSPDoTimestamp(p.timestamp_real) < filtroDataInicio) return false
+      }
+      if (filtroDataFim) {
+        if (getDataSPDoTimestamp(p.timestamp_real) > filtroDataFim) return false
+      }
+      return true
+    })
+  }, [pontos, periodoSel, filtroPosto, filtroPro, filtroStatus, filtroDataInicio, filtroDataFim])
+
   // Contadores
-  const qtdOffline = useMemo(() => pontos.filter((p) => p.batido_offline).length, [pontos])
-  const qtdAtraso = useMemo(
-    () => pontos.filter((p) => (p.atraso_sincronizacao_minutos || 0) >= 15).length,
-    [pontos],
+  const qtdOffline = useMemo(
+    () => pontosContadores.filter((p) => p.batido_offline).length,
+    [pontosContadores],
   )
-  const qtdSuspeitos = useMemo(() => pontos.filter((p) => p.horario_suspeito).length, [pontos])
+  const qtdAtraso = useMemo(
+    () => pontosContadores.filter((p) => (p.atraso_sincronizacao_minutos || 0) >= 15).length,
+    [pontosContadores],
+  )
+  const qtdSuspeitos = useMemo(
+    () => pontosContadores.filter((p) => p.horario_suspeito).length,
+    [pontosContadores],
+  )
   const qtdForaCerca = useMemo(
     () =>
-      pontos.filter(
+      pontosContadores.filter(
         (p) =>
           p.dentro_raio === false ||
           (p.ocorrencia && p.ocorrencia.toLowerCase().includes('fora da cerca')),
       ).length,
-    [pontos],
+    [pontosContadores],
   )
   const qtdForaJanela = useMemo(
     () =>
-      pontos.filter(
+      pontosContadores.filter(
         (p) =>
           p.fora_janela === true ||
           (p.ocorrencia &&
             (p.ocorrencia.toLowerCase().includes('fora da janela') ||
               p.ocorrencia.toLowerCase().includes('horário divergente'))),
       ).length,
-    [pontos],
+    [pontosContadores],
   )
 
   const atestadosFiltrados = useMemo(() => {
