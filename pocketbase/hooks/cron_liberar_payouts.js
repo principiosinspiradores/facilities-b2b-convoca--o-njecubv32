@@ -113,13 +113,11 @@ cronAdd('liberar_payouts_escrow', '*/10 * * * *', () => {
               </div>
             `
 
-            const mailer = new MailerMessage({
-              from: { address: senderEmail, name: senderName },
-              to: [{ address: proEmail }],
+            require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+              to: proEmail,
               subject: `[${senderName}] Repasse Liberado: R$ ${valorLiberado.toFixed(2)}`,
               html: html,
             })
-            $app.newMailClient().send(mailer)
           }
         } catch (mailErr) {
           console.log('Erro ao enviar e-mail de liberação de payout:', mailErr)
@@ -247,13 +245,11 @@ cronAdd('liberar_payouts_escrow', '*/10 * * * *', () => {
                   </div>
                 `
 
-                const mailerPro = new MailerMessage({
-                  from: { address: senderEmail, name: senderName },
-                  to: [{ address: proEmail }],
+                require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+                  to: proEmail,
                   subject: `[${senderName}] Período de Teste Concluído! Você agora é Pro Ativo`,
                   html: htmlPro,
                 })
-                $app.newMailClient().send(mailerPro)
               }
             } catch (mailErr) {
               console.log(

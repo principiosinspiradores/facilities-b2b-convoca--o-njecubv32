@@ -1130,13 +1130,11 @@ onRecordUpdate((e) => {
               </div>
             `
 
-            const mailer = new MailerMessage({
-              from: { address: senderEmail, name: senderName },
-              to: [{ address: pEmail }],
+            require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+              to: pEmail,
               subject: `[${senderName}] Falta / Vaga Emergencial de Cobertura - ${postoNome}`,
               html: html,
             })
-            $app.newMailClient().send(mailer)
           }
         } catch (mErr) {
           console.log('Erro ao enviar e-mail de reoferta em no-show:', mErr)

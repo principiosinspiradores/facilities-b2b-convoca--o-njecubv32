@@ -700,13 +700,11 @@ onRecordAfterCreateSuccess((e) => {
       ? `[${senderName}] Convocação EMERGENCIAL — turno de hoje`
       : `[${senderName}] Nova Convocação para o Posto ${postoNome}`
 
-    const mailer = new MailerMessage({
-      from: { address: senderEmail, name: senderName },
-      to: [{ address: proEmail }],
+    require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+      to: proEmail,
       subject: emailSubject,
       html: html,
     })
-    $app.newMailClient().send(mailer)
 
     // Notificação Push no celular (PWA) para o profissional convocado (push_outbox + tickle / push com payload)
     try {

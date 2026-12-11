@@ -267,13 +267,11 @@ routerAdd('POST', '/backend/v1/facilities/cancelar-convocacao-gestao', (e) => {
         </div>
       `
 
-      const mailer = new MailerMessage({
-        from: { address: senderEmail, name: senderName },
-        to: [{ address: proEmail }],
+      require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+        to: proEmail,
         subject: `[${senderName}] Convocação cancelada pela gestão - ${postoNome}`,
         html: html,
       })
-      $app.newMailClient().send(mailer)
       console.log(`[CANCELAR_GESTAO] E-mail de cancelamento enviado com sucesso para ${proEmail}`)
     }
   } catch (errEmail) {

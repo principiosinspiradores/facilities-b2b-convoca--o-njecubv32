@@ -223,14 +223,11 @@ onRecordAfterCreateSuccess((e) => {
       </div>
     `
 
-    const mailer = new MailerMessage({
-      from: { address: senderEmail, name: senderName },
-      to: [{ address: proEmail }],
+    require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+      to: proEmail,
       subject: emailSubject,
       html: html,
     })
-
-    $app.newMailClient().send(mailer)
   } catch (err) {
     console.log('Erro ao enviar e-mail de boas-vindas do pro:', err)
   }

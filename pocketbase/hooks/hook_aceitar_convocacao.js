@@ -833,13 +833,11 @@ onRecordUpdate((e) => {
           </div>
         `
 
-        const mailer = new MailerMessage({
-          from: { address: senderEmail, name: senderName },
-          to: [{ address: proEmail }],
-          subject: `[${senderName}] Confirmação de Aceite - ${postoNome}`,
+        require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+          to: adminEmail,
+          subject: assuntoRespostaPro,
           html: html,
         })
-        $app.newMailClient().send(mailer)
       }
     } catch (mailErr) {
       console.log('Erro ao enviar e-mail de confirmação de aceite:', mailErr)

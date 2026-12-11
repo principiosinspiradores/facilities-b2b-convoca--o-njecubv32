@@ -322,14 +322,11 @@ routerAdd('POST', '/backend/v1/admin/alterar-email-pro', (e) => {
       </div>
     `
 
-    const mailer = new MailerMessage({
-      from: { address: senderEmail, name: senderName },
-      to: [{ address: novoEmail }],
+    require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+      to: novoEmail,
       subject: emailSubject,
       html: html,
     })
-
-    $app.newMailClient().send(mailer)
     emailEnviado = true
   } catch (mailErr) {
     console.log('Erro ao reenviar convite para novo e-mail:', mailErr)

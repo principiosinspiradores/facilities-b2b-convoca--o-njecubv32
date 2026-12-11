@@ -114,13 +114,11 @@ onRecordAfterCreateSuccess((e) => {
     // Enviar notificação por e-mail para os destinatários elegíveis
     for (let k = 0; k < emailsDestino.length; k++) {
       try {
-        const mailer = new MailerMessage({
-          from: { address: senderEmail, name: senderName },
-          to: [{ address: emailsDestino[k] }],
-          subject: `[${senderName}] Nova mensagem de ${remetenteNome} (${tituloContexto})`,
+        require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+          to: emailsDestino[k],
+          subject: assuntoNovaMensagem,
           html: html,
         })
-        $app.newMailClient().send(mailer)
       } catch (errSend) {
         console.log(
           'Erro ao disparar e-mail no hook_nova_mensagem para ' + emailsDestino[k] + ':',

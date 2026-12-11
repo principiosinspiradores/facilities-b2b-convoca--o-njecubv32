@@ -251,14 +251,11 @@ routerAdd('POST', '/backend/v1/pros/reenviar-convite', (e) => {
       </div>
     `
 
-    const mailer = new MailerMessage({
-      from: { address: senderEmail, name: senderName },
-      to: [{ address: targetEmail }],
+    require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
+      to: targetEmail,
       subject: emailSubject,
       html: html,
     })
-
-    $app.newMailClient().send(mailer)
   } catch (mailErr) {
     console.log('Erro ao enviar e-mail de reenvio de convite:', mailErr)
     return e.json(500, {
