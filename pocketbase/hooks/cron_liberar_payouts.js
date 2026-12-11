@@ -42,17 +42,42 @@ cronAdd('liberar_payouts_escrow', '*/10 * * * *', () => {
         } catch (_) {}
 
         if (!contaLiberada) {
-          // Registra uma notificação/log no payment_events e pula a liberação deste payout
-          const evRetido = new Record(eventsCol)
-          evRetido.set('payout', pay.id)
-          evRetido.set('tipo', 'retencao_conta_pendente')
-          evRetido.set('valor', pay.getFloat('valor'))
-          evRetido.set('data', nowIso)
-          evRetido.set('metadata', {
-            motivo: 'Payout retido: profissional não possui conta Pix validada/liberada',
-            pro_id: proId,
-          })
-          $app.save(evRetido)
+          // CORREÇÃO (acúmulo infinito de registros): só cria o evento
+          // `retencao_conta_pendente` se ainda NÃO existir um para este payout.
+          // Sem isto, o cron recriava o evento a cada execução, acumulando
+          // duplicados e deixando o banco lento.
+          let jaExisteEventoRetencao = false
+          try {
+            const eventosRetencao = $app.findRecordsByFilter(
+              'payment_events',
+              "tipo = 'retencao_conta_pendente' && payout = '" + pay.id + "'",
+              'created',
+              1,
+              0,
+            )
+            if (eventosRetencao && eventosRetencao.length > 0) {
+              jaExisteEventoRetencao = true
+            }
+          } catch (errCheckEv) {
+            console.log(
+              'Erro ao checar evento retencao_conta_pendente existente do payout ' + pay.id + ':',
+              errCheckEv,
+            )
+          }
+
+          if (!jaExisteEventoRetencao) {
+            // Registra uma notificação/log no payment_events e pula a liberação deste payout
+            const evRetido = new Record(eventsCol)
+            evRetido.set('payout', pay.id)
+            evRetido.set('tipo', 'retencao_conta_pendente')
+            evRetido.set('valor', pay.getFloat('valor'))
+            evRetido.set('data', nowIso)
+            evRetido.set('metadata', {
+              motivo: 'Payout retido: profissional não possui conta Pix validada/liberada',
+              pro_id: proId,
+            })
+            $app.save(evRetido)
+          }
           continue
         }
 
