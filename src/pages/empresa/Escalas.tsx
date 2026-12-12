@@ -408,7 +408,12 @@ export default function EscalasPage() {
   }
 
   // Filtragem, Ordenação e Agrupamento
-  const { gruposFiltrados, totalTurnosFiltrados, textoPeriodoResumo } = useMemo(() => {
+  const {
+    gruposFiltrados,
+    totalTurnosFiltrados,
+    textoPeriodoResumo,
+    comparativoConvocacoesFiltradas,
+  } = useMemo(() => {
     const { hojeStr, semanaInicioStr, semanaFimStr, mesInicioStr, mesFimStr } = periodosCalculados
 
     let textoResumo = 'em todos os períodos'
@@ -551,10 +556,22 @@ export default function EscalasPage() {
       })
     }
 
+    // Resumo Operacional: convocações das MESMAS escalas filtradas da tabela
+    // (período, posto, status e busca) — calculado em memória a partir das
+    // convocações já carregadas (sem nova busca)
+    const escalaIdsFiltradas = new Set(filtradas.map((e) => e.id))
+    const convsFiltradas = convocacoes.filter((c) => escalaIdsFiltradas.has(c.escala))
+    const comparativoConvocacoesFiltradas = {
+      total: convsFiltradas.length,
+      aceitas: convsFiltradas.filter((c) => c.status === 'aceita').length,
+      pendentes: convsFiltradas.filter((c) => c.status === 'pendente').length,
+    }
+
     return {
       gruposFiltrados: listaGrupos,
       totalTurnosFiltrados: filtradas.length,
       textoPeriodoResumo: textoResumo,
+      comparativoConvocacoesFiltradas,
     }
   }, [
     escalas,
@@ -2200,27 +2217,6 @@ export default function EscalasPage() {
     }
   }
 
-  // Comparativo do dia no Resumo Operacional: convocações das escalas de HOJE (fuso SP),
-  // calculado em memória a partir das convocações já carregadas (sem nova busca)
-  const { comparativoConvocacoesHoje } = useMemo(() => {
-    const hoje = new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })
-    const dt = new Date(hoje)
-    const hojeStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(
-      dt.getDate(),
-    ).padStart(2, '0')}`
-    const escalaIdsHoje = new Set(
-      escalas.filter((e) => (e.data || '').slice(0, 10) === hojeStr).map((e) => e.id),
-    )
-    const convsHoje = convocacoes.filter((c) => escalaIdsHoje.has(c.escala))
-    return {
-      comparativoConvocacoesHoje: {
-        total: convsHoje.length,
-        aceitas: convsHoje.filter((c) => c.status === 'aceita').length,
-        pendentes: convsHoje.filter((c) => c.status === 'pendente').length,
-      },
-    }
-  }, [escalas, convocacoes])
-
   // Helper: data de HOJE no fuso America/Sao_Paulo (UTC-3 fixo)
   const getDataHojeSP = (): string => {
     const nowSP = new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })
@@ -2444,9 +2440,9 @@ export default function EscalasPage() {
                 Ordenados por proximidade: do dia de hoje para frente (mais próximo primeiro).
               </p>
               <p className="text-xs text-slate-600 font-semibold mt-1">
-                {comparativoConvocacoesHoje.total} convocações ·{' '}
-                {comparativoConvocacoesHoje.aceitas} aceitas ·{' '}
-                {comparativoConvocacoesHoje.pendentes} pendentes
+                {comparativoConvocacoesFiltradas.total} convocações ·{' '}
+                {comparativoConvocacoesFiltradas.aceitas} aceitas ·{' '}
+                {comparativoConvocacoesFiltradas.pendentes} pendentes
               </p>
             </div>
             <Button
