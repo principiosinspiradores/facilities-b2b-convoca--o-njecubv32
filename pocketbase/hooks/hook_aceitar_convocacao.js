@@ -834,8 +834,8 @@ onRecordUpdate((e) => {
         `
 
         require(`${__hooks}/lib_resend_mailer.js`).enviarEmail({
-          to: adminEmail,
-          subject: assuntoRespostaPro,
+          to: proEmail,
+          subject: `[${senderName}] Confirmação de aceite de convocação — ${postoNome}`,
           html: html,
         })
       }
