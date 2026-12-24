@@ -625,6 +625,17 @@ export default function PontoProPage() {
   const handleSalvarPresencaSemConvocacao = async () => {
     if (!selectedPostoSemConv || !user) return
 
+    // Foto é obrigatória neste fluxo (comprovação de presença)
+    if (!fotoFile) {
+      toast({
+        title: 'Foto obrigatória',
+        description:
+          'Tire uma foto ou anexe uma foto de comprovação para registrar o alerta de presença.',
+        variant: 'destructive',
+      })
+      return
+    }
+
     setIsSaving(true)
     try {
       const instanteClique = new Date()
@@ -633,43 +644,59 @@ export default function PontoProPage() {
       const postoCoords = getCoordenadasPosto(selectedPostoSemConv)
       const { raioGeocercaM } = getToleranciasPosto(selectedPostoSemConv)
 
-      const latAtual = userCoords?.lat ?? postoCoords.lat
-      const lngAtual = userCoords?.lng ?? postoCoords.lng
-      const distancia = calcularDistanciaMetros(
-        latAtual,
-        lngAtual,
-        postoCoords.lat,
-        postoCoords.lng,
-      )
+      // GPS só é considerado válido se capturado sem erro e com precisão útil.
+      // Sem GPS válido: o registro é PERMITIDO, mas gravado com dentro_raio=false,
+      // sem coordenadas/distância (não finge prova de presença) e com ocorrência
+      // avisando que aguarda aprovação manual da gestão.
+      const gpsValido =
+        !!userCoords &&
+        !geoError &&
+        typeof userCoords.accuracy === 'number' &&
+        Number.isFinite(userCoords.accuracy) &&
+        userCoords.accuracy > 0
 
-      if (distancia > raioGeocercaM) {
-        toast({
-          title: 'Bloqueado: Fora do raio do posto',
-          description: `Você está a ${distancia} m do posto "${selectedPostoSemConv.nome}". Aproxime-se para registrar o alerta de presença. (Raio: ${raioGeocercaM} m)`,
-          variant: 'destructive',
-        })
-        setIsSaving(false)
-        return
+      let latAtual: number | null = null
+      let lngAtual: number | null = null
+      let distancia: number | null = null
+
+      if (gpsValido && userCoords) {
+        latAtual = userCoords.lat
+        lngAtual = userCoords.lng
+        distancia = calcularDistanciaMetros(latAtual, lngAtual, postoCoords.lat, postoCoords.lng)
+
+        if (distancia > raioGeocercaM) {
+          toast({
+            title: 'Bloqueado: Fora do raio do posto',
+            description: `Você está a ${distancia} m do posto "${selectedPostoSemConv.nome}". Aproxime-se para registrar o alerta de presença. (Raio: ${raioGeocercaM} m)`,
+            variant: 'destructive',
+          })
+          setIsSaving(false)
+          return
+        }
       }
 
       const clientUuid = `alerta_sem_conv_${user.id}_${selectedPostoSemConv.id}_${Date.now()}`
+
+      const ocorrenciaBase = `Presença no posto ${selectedPostoSemConv.nome} registrada sem convocação formal aceita`
+      const ocorrenciaFinal = gpsValido
+        ? ocorrenciaBase
+        : `${ocorrenciaBase} | GPS indisponível — não comprova presença, aguarda aprovação da gestão`
 
       const formData = new FormData()
       formData.append('pro', user.id)
       formData.append('posto', selectedPostoSemConv.id)
       formData.append('tipo', 'chegada')
       formData.append('timestamp_real', timestampBatimento)
-      formData.append('latitude', String(latAtual))
-      formData.append('longitude', String(lngAtual))
-      formData.append('dentro_raio', 'true')
-      formData.append('distancia_metros', String(distancia))
+      if (gpsValido && latAtual !== null && lngAtual !== null && distancia !== null) {
+        formData.append('latitude', String(latAtual))
+        formData.append('longitude', String(lngAtual))
+        formData.append('distancia_metros', String(distancia))
+      }
+      formData.append('dentro_raio', String(gpsValido))
       formData.append('raio_posto_m', String(raioGeocercaM))
       formData.append('aviso_sem_convocacao', 'true')
       formData.append('status_validacao', 'alerta')
-      formData.append(
-        'ocorrencia',
-        `Presença no posto ${selectedPostoSemConv.nome} registrada sem convocação formal aceita`,
-      )
+      formData.append('ocorrencia', ocorrenciaFinal)
       formData.append('client_uuid', clientUuid)
 
       if (fotoFile) {
@@ -681,7 +708,9 @@ export default function PontoProPage() {
 
       toast({
         title: 'Presença registrada como alerta',
-        description: 'Sua presença foi registrada como alerta para a empresa com transparência.',
+        description: gpsValido
+          ? 'Sua presença foi registrada como alerta para a empresa com transparência.'
+          : 'Presença registrada como alerta, SEM comprovação por GPS — aguardará verificação manual da gestão.',
       })
 
       await loadData(false)
